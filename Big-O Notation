@@ -1,0 +1,138 @@
+# Big-O Notation Cheat Sheet
+
+## What is Big-O?
+Big-O notation describes the **worst-case** time or space complexity of algorithms as input size approaches infinity. It focuses on the dominant term and ignores constants and lower-order terms.
+
+## Key Rules
+- **Drop constants**: O(2n) → O(n)
+- **Drop non-dominant terms**: O(n² + n) → O(n²)
+- **Different inputs use different variables**: O(a + b) not O(n)
+
+## Common Time Complexities (Best to Worst)
+
+| Complexity | Name | Example Operations |
+|------------|------|-------------------|
+| **O(1)** | Constant | Array access, hash table lookup |
+| **O(log n)** | Logarithmic | Binary search, balanced tree operations |
+| **O(n)** | Linear | Simple loops, linear search |
+| **O(n log n)** | Linearithmic | Merge sort, heap sort, efficient sorting |
+| **O(n²)** | Quadratic | Nested loops, bubble sort, selection sort |
+| **O(n³)** | Cubic | Triple nested loops, naive matrix multiplication |
+| **O(2ⁿ)** | Exponential | Recursive fibonacci, subset generation |
+| **O(n!)** | Factorial | Traveling salesman (brute force), permutations |
+
+## Space Complexity Basics
+- **Input space**: Not counted toward space complexity
+- **Auxiliary space**: Extra space used by algorithm
+- **Recursive calls**: Each call adds O(1) to call stack
+
+## Common Data Structure Operations
+
+### Arrays
+- **Access**: O(1)
+- **Search**: O(n)
+- **Insertion**: O(n) - need to shift elements
+- **Deletion**: O(n) - need to shift elements
+
+### Hash Tables
+- **Average case**: O(1) for all operations
+- **Worst case**: O(n) - all keys hash to same bucket
+
+### Binary Search Trees (Balanced)
+- **Search/Insert/Delete**: O(log n)
+- **Worst case (unbalanced)**: O(n)
+
+### Linked Lists
+- **Access**: O(n)
+- **Search**: O(n)
+- **Insert/Delete at head**: O(1)
+- **Insert/Delete at arbitrary position**: O(n)
+
+## Algorithm Examples
+
+### Sorting Algorithms
+```
+Bubble Sort:     O(n²) time, O(1) space
+Selection Sort:  O(n²) time, O(1) space
+Insertion Sort:  O(n²) time, O(1) space
+Merge Sort:      O(n log n) time, O(n) space
+Quick Sort:      O(n log n) avg, O(n²) worst, O(log n) space
+Heap Sort:       O(n log n) time, O(1) space
+```
+
+### Search Algorithms
+```
+Linear Search:   O(n) time, O(1) space
+Binary Search:   O(log n) time, O(1) space
+```
+
+## Code Pattern Recognition
+
+### O(1) - Constant
+```python
+def get_first(arr):
+    return arr[0]  # Always takes same time
+```
+
+### O(n) - Linear
+```python
+def print_all(arr):
+    for item in arr:  # One loop through n items
+        print(item)
+```
+
+### O(n²) - Quadratic
+```python
+def print_pairs(arr):
+    for i in arr:        # n iterations
+        for j in arr:    # n iterations for each i
+            print(i, j)  # n × n = n²
+```
+
+### O(log n) - Logarithmic
+```python
+def binary_search(arr, target):
+    # Each step eliminates half the remaining elements
+    # n → n/2 → n/4 → ... → 1
+    # Takes log₂(n) steps
+```
+
+### O(2ⁿ) - Exponential
+```python
+def fibonacci(n):
+    if n <= 1:
+        return n
+    return fibonacci(n-1) + fibonacci(n-2)  # Branches double each level
+```
+
+## Quick Analysis Tips
+
+### Loop Analysis
+- **Single loop**: Usually O(n)
+- **Nested loops**: Multiply complexities (often O(n²))
+- **Consecutive loops**: Add complexities (usually dominated by worst)
+
+### Recursive Analysis
+- **Master Theorem**: For T(n) = aT(n/b) + f(n)
+- **Tree method**: Draw recursion tree, sum all levels
+- **Substitution**: Guess and verify by induction
+
+### Common Gotchas
+- **Amortized analysis**: Average over sequence of operations
+- **Best vs average vs worst**: Big-O typically refers to worst-case
+- **Input size matters**: O(n) for string length vs array length
+
+## Growth Rate Comparison
+For n = 1,000,000:
+- O(1): 1 operation
+- O(log n): ~20 operations  
+- O(n): 1,000,000 operations
+- O(n log n): ~20,000,000 operations
+- O(n²): 1,000,000,000,000 operations
+- O(2ⁿ): More than atoms in universe
+
+## Practical Guidelines
+- **Aim for O(n log n) or better** for most problems
+- **O(n²) acceptable** for small inputs (n < 1000)
+- **O(2ⁿ) only viable** for very small inputs (n < 25)
+- **Consider space-time tradeoffs**: More space often means less time
