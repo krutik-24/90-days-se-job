@@ -1,0 +1,178 @@
+Below are 8 Data Structures and Algorithms (DSA) problems related to arrays, specifically focusing on the two-pointer and sliding window techniques. Each problem includes a description, a solution in Python, and a brief explanation. All solutions are wrapped in `<xaiArtifact/>` tags with unique UUIDs, appropriate titles, and `contentType="text/python"`.
+
+---
+
+### 1. Two Sum (Two Pointers)
+**Problem**: Given a sorted array of integers and a target sum, find two numbers that add up to the target. Return their indices.
+
+**Solution**:
+def two_sum(numbers, target):
+    left, right = 0, len(numbers) - 1
+    while left < right:
+        curr_sum = numbers[left] + numbers[right]
+        if curr_sum == target:
+            return [left + 1, right + 1]
+        elif curr_sum < target:
+            left += 1
+        else:
+            right -= 1
+    return []
+
+**Explanation**: The array is sorted, so we use two pointers (left and right). We compute the sum of elements at these pointers. If the sum equals the target, we return their 1-based indices. If the sum is too small, move the left pointer right; if too large, move the right pointer left.
+
+---
+
+### 2. Container With Most Water (Two Pointers)
+**Problem**: Given an array of heights representing vertical lines, find two lines that form a container with the maximum water volume.
+
+**Solution**:
+def maxArea(height):
+    left, right = 0, len(height) - 1
+    max_area = 0
+    while left < right:
+        width = right - left
+        curr_area = min(height[left], height[right]) * width
+        max_area = max(max_area, curr_area)
+        if height[left] < height[right]:
+            left += 1
+        else:
+            right -= 1
+    return max_area
+
+**Explanation**: Use two pointers to calculate the area between lines. The area is width (right - left) times the minimum height. Move the pointer at the shorter line inward to potentially find a larger area.
+
+---
+
+### 3. Trapping Rain Water (Two Pointers)
+**Problem**: Given an array of heights representing bars, calculate how much water can be trapped between them after raining.
+
+**Solution**:
+def trap(height):
+    if not height:
+        return 0
+    left, right = 0, len(height) - 1
+    left_max = right_max = water = 0
+    while left < right:
+        if height[left] < height[right]:
+            left_max = max(left_max, height[left])
+            water += left_max - height[left]
+            left += 1
+        else:
+            right_max = max(right_max, height[right])
+            water += right_max - height[right]
+            right -= 1
+    return water
+
+**Explanation**: Two pointers track the maximum heights from left and right. Water trapped at each position is the difference between the minimum of the max heights and the current height. Move the pointer with the smaller height.
+
+---
+
+### 4. Move Zeroes (Two Pointers)
+**Problem**: Given an array of integers, move all zeros to the end while maintaining the relative order of non-zero elements.
+
+**Solution**:
+def moveZeroes(nums):
+    non_zero_pos = 0
+    for i in range(len(nums)):
+        if nums[i] != 0:
+            nums[non_zero_pos], nums[i] = nums[i], nums[non_zero_pos]
+            non_zero_pos += 1
+</xaiArtifact>
+
+**Explanation**: Use a pointer to track the position for the next non-zero element. Swap non-zero elements to the front, and zeros naturally move to the end.
+
+---
+
+### 5. Longest Substring Without Repeating Characters (Sliding Window)
+**Problem**: Find the length of the longest substring without repeating characters in a given string.
+
+**Solution**:
+def lengthOfLongestSubstring(s):
+    char_index = {}
+    max_length = 0
+    left = 0
+    for right in range(len(s)):
+        if s[right] in char_index and char_index[s[right]] >= left:
+            left = char_index[s[right]] + 1
+        else:
+            max_length = max(max_length, right - left + 1)
+        char_index[s[right]] = right
+    return max_length
+
+**Explanation**: Use a sliding window with a hash map to track character indices. When a repeat is found, slide the window past the last occurrence. Track the maximum window size.
+
+---
+
+### 6. Maximum Subarray Sum (Sliding Window - Kadane’s Algorithm)
+**Problem**: Find the maximum sum of a contiguous subarray within a given array.
+
+**Solution**:
+def maxSubArray(nums):
+    max_sum = current_sum = nums[0]
+    for num in nums[1:]:
+        current_sum = max(num, current_sum + num)
+        max_sum = max(max_sum, current_sum)
+    return max_sum
+</xaiArtifact>
+
+**Explanation**: Kadane’s algorithm uses a sliding window approach. At each step, decide whether to start a new subarray or extend the current one. Track the maximum sum seen.
+
+---
+
+### 7. Minimum Window Substring (Sliding Window)
+**Problem**: Given strings s and t, find the minimum window in s that contains all characters of t.
+
+**Solution**:
+from collections import Counter
+def minWindow(s, t):
+    if not s or not t:
+        return ""
+    t_count = Counter(t)
+    required = len(t_count)
+    formed = 0
+    window_counts = {}
+    left = right = 0
+    min_len = float('inf')
+    min_window_sub = ""
+    while right < len(s):
+        window_counts[s[right]] = window_counts.get(s[right], 0) + 1
+        if s[right] in t_count and window_counts[s[right]] == t_count[s[right]]:
+            formed += 1
+        while left <= right and formed == required:
+            if right - left + 1 < min_len:
+                min_len = right - left + 1
+                min_window_sub = s[left:right + 1]
+            window_counts[s[left]] -= 1
+            if s[left] in t_count and window_counts[s[left]] < t_count[s[left]]:
+                formed -= 1
+            left += 1
+        right += 1
+    return min_window_sub
+</xaiArtifact>
+
+**Explanation**: Use a sliding window to find the smallest substring containing all characters of t. Track character counts with a hash map and contract the window when all required characters are found.
+
+---
+
+### 8. Longest Subarray with Sum at Most K (Sliding Window)
+**Problem**: Given an array of positive integers and a number k, find the longest subarray with a sum less than or equal to k.
+
+**Solution**:
+
+def longestSubarray(nums, k):
+    current_sum = 0
+    left = 0
+    max_length = 0
+    for right in range(len(nums)):
+        current_sum += nums[right]
+        while current_sum > k and left <= right:
+            current_sum -= nums[left]
+            left += 1
+        max_length = max(max_length, right - left + 1)
+    return max_length
+
+**Explanation**: Use a sliding window to track the sum of elements. If the sum exceeds k, shrink the window from the left. Track the maximum window length.
+
+---
+
+These solutions cover a range of two-pointer and sliding window problems, with each artifact containing a complete, working Python implementation. Let me know if you need further clarification or additional problems!
